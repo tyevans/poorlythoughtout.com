@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyler Evans — Principal Engineer & Architect</title>
+<meta name="description" content="Tyler Evans, principal engineer and architect. Primary architect of Skilljar; led the Nike Run Club backend; shipping machine learning since 2013.">
+<style>
+  :root {
+    --ink: #111418;
+    --ink-2: #4a525c;      /* 7.9:1 on white */
+    --ink-3: #6b737d;      /* 4.8:1 on white, 4.4:1 on wash */
+    --sky: #2a9df4;        /* decoration only: link underlines, selection */
+    --sky-deep: #0b6fbf;   /* 5.2:1: text-bearing blue */
+    --sky-wash: #eef7fe;   /* the only filled surface; no borders anywhere */
+    --paper: #ffffff;
+    --measure: 36rem;
+    --font: "Helvetica Neue", Helvetica, "Nimbus Sans", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    font-feature-settings: "kern", "liga", "tnum";
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--sky-deep); text-decoration: none; background-image: linear-gradient(var(--sky), var(--sky)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s ease; }
+  a:hover, a:focus-visible { background-size: 100% 2px; outline: none; }
+  ::selection { background: var(--sky); color: #fff; }
+
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); }
+
+  /* small caps labels: bolder + smaller survives 1x screens */
+  .eyebrow, .label, .writing .k { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* ---------- top ---------- */
+  .top { display: flex; justify-content: space-between; align-items: baseline; padding: 1.75rem 0; font-size: .875rem; letter-spacing: .02em; }
+  .top .mark { font-weight: 700; color: var(--ink); background: none; }
+  .top nav a { margin-left: 2rem; color: var(--ink-2); }
+  .top nav a:hover { color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem); }
+  .eyebrow { color: var(--sky-deep); margin-bottom: 2.25rem; }
+  .hero h1 {
+    font-size: clamp(3.25rem, 9vw, 7.5rem);
+    font-weight: 700;
+    line-height: .9;
+    letter-spacing: -.05em;
+  }
+  .hero p.lede {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    line-height: 1.45;
+    font-weight: 400;
+    color: var(--ink-2);
+    max-width: 32em;
+    letter-spacing: -.01em;
+    text-wrap: pretty;
+  }
+  .hero p.lede strong { color: var(--ink); font-weight: 700; }
+
+  /* ---------- numbers: weight 700 so they read the same on every OS ---------- */
+  .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; padding: 2.5rem 0 clamp(1rem, 3vw, 2rem); }
+  .num b { display: block; font-size: clamp(2.5rem, 4.6vw, 3.75rem); font-weight: 700; line-height: 1; letter-spacing: -.045em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .num span { display: block; margin-top: .75rem; font-size: .9375rem; line-height: 1.45; color: var(--ink-2); max-width: 15em; }
+
+  /* ---------- sections ---------- */
+  section.block { display: grid; grid-template-columns: 9rem 1fr; gap: 3rem; padding: clamp(3rem, 6vw, 5rem) 0; }
+  .label { color: var(--ink-3); position: sticky; top: 2rem; align-self: start; }
+  .label i { display: block; font-style: normal; font-size: 3.25rem; font-weight: 700; letter-spacing: -.05em; line-height: 1; padding-top: .35rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -.035em; max-width: 18ch; margin-bottom: 1.75rem; text-wrap: balance; }
+  .prose { max-width: var(--measure); }
+  .prose p + p { margin-top: 1.1em; }
+  .prose p, .entry p { color: var(--ink-2); text-wrap: pretty; }
+  .prose strong, .entry strong { color: var(--ink); font-weight: 700; }
+
+  /* work entries */
+  .work { margin-top: 2.5rem; display: grid; gap: 2.75rem; }
+  .entry { display: grid; grid-template-columns: 1fr 9rem; gap: 2rem; }
+  .entry h3, .writing a .t { font-size: 1.375rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+  .entry h3 em { font-style: normal; color: var(--ink-2); font-weight: 400; }
+  .entry p { margin-top: .5rem; max-width: var(--measure); }
+  .entry .when { text-align: right; font-size: .9375rem; color: var(--ink-3); padding-top: .2rem; font-variant-numeric: tabular-nums; }
+
+  /* writing */
+  .writing { list-style: none; margin-top: 1.5rem; }
+  .writing li { padding: 1.1rem 0; }
+  .writing li > a { background: none; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: baseline; color: var(--ink); }
+  .writing a .t { transition: color .2s; }
+  .writing a .d { display: block; margin-top: .35rem; font-size: 1rem; color: var(--ink-2); max-width: var(--measure); }
+  .writing a .k { color: var(--ink-3); white-space: nowrap; }
+  .writing a:hover .t { color: var(--sky-deep); }
+  .writing .aside { margin-top: .6rem; font-size: .9375rem; line-height: 1.55; color: var(--ink-3); max-width: var(--measure); }
+  .writing .aside a { color: var(--ink-2); background-size: 100% 1px; }
+  .writing .aside a:hover { color: var(--sky-deep); background-size: 100% 2px; }
+
+  /* principles, in the wash band */
+  .band { background: var(--sky-wash); }
+  .band section.block { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+  .principles { list-style: none; margin-top: 2.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3.5rem; max-width: 48rem; }
+  .principles li b { display: block; font-size: 1.125rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: .3rem; }
+  .principles li span { color: var(--ink-2); font-size: 1rem; }
+
+  /* path */
+  .path { list-style: none; max-width: 44rem; }
+  .path li { display: grid; grid-template-columns: 5rem 1fr; gap: 1.5rem; padding: .5rem 0; color: var(--ink-2); }
+  .path li b { font-weight: 400; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .path li strong { color: var(--ink); font-weight: 700; }
+
+  /* contact */
+  .contact { padding: clamp(3rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .contact h2 { max-width: 16ch; font-size: clamp(2.5rem, 6vw, 4.75rem); letter-spacing: -.05em; line-height: .98; }
+  .contact .links { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 1rem 3rem; font-size: clamp(1.125rem, 2vw, 1.375rem); }
+  footer { padding: 1.5rem 0 3rem; font-size: .875rem; color: var(--ink-2); }
+
+  @media (max-width: 860px) {
+    .numbers { grid-template-columns: 1fr; }
+    section.block { grid-template-columns: 1fr; gap: 1.25rem; }
+    .label { position: static; }
+    .label i { font-size: 2.5rem; }
+    .principles { grid-template-columns: 1fr; }
+    .entry { grid-template-columns: 1fr; gap: .25rem; }
+    .entry .when { text-align: left; order: -1; }
+    .top nav a { margin-left: 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#">Tyler Evans</a>
+    <nav><a href="#work">Work</a><a href="#code">Code</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Principal Engineer &amp; Architect</p>
+    <h1>Tyler Evans</h1>
+    <p class="lede">Primary architect of <strong>Skilljar</strong>, the customer-education platform thousands of companies use. Before that, technical lead for the <strong>Nike Run Club</strong> backend. I designed and shipped Skilljar's <strong>MCP server</strong>, and I build AI agents that need permission before they act.</p>
+  </section>
+
+  <div class="numbers">
+    <div class="num"><b>100+</b><span>customer organizations using the MCP server I shipped</span></div>
+    <div class="num"><b>1M+</b><span>runs a day through the Nike Run Club backend I led</span></div>
+    <div class="num"><b>2013</b><span>my first machine-learning system in production</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="block" id="work">
+    <div class="label"><i>01</i></div>
+    <div>
+      <h2>Work</h2>
+
+      <div class="work">
+        <div class="entry">
+          <div>
+            <h3>Skilljar <em>— Senior Principal Engineer &amp; Primary Architect</em></h3>
+            <p>Primary architect of the platform. Designed and shipped its <strong>MCP server</strong> to general availability; 100+ customer organizations use it today. Set the architecture for <strong>AI Tutor</strong>, a learner-facing assistant used by a similar number. Built tackline, the agentic-engineering toolkit the whole engineering team adopted. Built OAuth, Salesforce sync, and the new platform APIs, and the delivery setup that gets a new engineer running in 10 minutes and a pull request through CI in under 5.</p>
+          </div>
+          <div class="when">2022 — now</div>
+        </div>
+        <div class="entry">
+          <div>
+            <h3>Nike <em>— Lead Technical Engineer</em></h3>
+            <p>Technical lead for the Nike Run Club and Nike Training Club backends, two teams tracking over a million runs a day. Led live streaming for SNKRS and NTC. In my first year there I built <strong>Nike Vision</strong>, visual search in the Nike app using TensorFlow image embeddings.</p>
+          </div>
+          <div class="when">2017 — 2022</div>
+        </div>
+        <div class="entry">
+          <div>
+            <h3>HostGator <em>— Security, then Software</em></h3>
+            <p>Investigated compromised servers, traced how attackers got in, and wrote fleet-wide malware and CVE scanners. Then built an ML system that classified and clustered incoming support tickets in real time, so problems across the server fleet showed up as they started.</p>
+          </div>
+          <div class="when">2010 — 2014</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="code">
+    <div class="label"><i>02</i></div>
+    <div>
+      <h2>Open source</h2>
+      <ul class="writing">
+        <li><a href="https://github.com/tyevans/tackline"><div><span class="t">tackline</span><span class="d">An agentic-engineering toolkit every Skilljar engineer used: small, single-purpose skills composed in the Unix tradition into workflows the model can choose itself, with per-agent memory and multi-agent teams.</span></div><span class="k">GitHub</span></a></li>
+        <li><a href="https://github.com/tyevans/redstring"><div><span class="t">redstring</span><span class="d">Build a knowledge graph from documents you already have: model-extracted entities and relationships, with entity resolution.</span></div><span class="k">PyPI</span></a>
+          <p class="aside">Built after years of one-off knowledge graphs, going back to 2018: a graph of <a href="https://www.youtube.com/watch?v=xLL79rhvwXU">links between Wikipedia articles</a> and one of <a href="https://www.youtube.com/watch?v=GEy9SLTQ4Qk">connections between news stories</a>, explored in a 3D visualizer I wrote in Unity.</p></li>
+        <li><a href="https://github.com/tyevans/readeverything"><div><span class="t">readeverything</span><span class="d">Gives an agent eyes into a filesystem, with every answer pointing back to exactly where it came from.</span></div><span class="k">PyPI</span></a></li>
+        <li><a href="https://github.com/tyevans/eventsource-py"><div><span class="t">eventsource-py</span><span class="d">An async-first event-sourcing library for Python.</span></div><span class="k">PyPI</span></a></li>
+        <li><a href="https://github.com/tyevans/research-team"><div><span class="t">research-team</span><span class="d">A course-building agent built on eventsource-py and redstring that you can rewind, fork, and audit. It became an internal Skilljar prototype.</span></div><span class="k">GitHub</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <section class="block">
+      <div class="label"><i>03</i></div>
+      <div>
+        <h2>Agents ask before they act</h2>
+        <div class="prose">
+          <p>How I build AI systems, at work and in my own agent platform.</p>
+        </div>
+        <ul class="principles">
+          <li><b>Authorized per tool</b><span>Every capability an agent can reach is allow-listed and checked. If the check fails, the answer is no.</span></li>
+          <li><b>Approved by a person</b><span>Anything that changes something waits for a human to approve it on their phone.</span></li>
+          <li><b>Untrusted text is data</b><span>Web pages, files, and other agents' messages are never treated as instructions.</span></li>
+          <li><b>Shipped like production</b><span>Signed, vulnerability-scanned images, deployed by digest, with a runbook for each service.</span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="block">
+    <div class="label"><i>04</i></div>
+    <div>
+      <h2>Path</h2>
+      <ol class="path">
+        <li><b>2022</b><span><strong>Skilljar</strong>, senior principal engineer &amp; primary architect</span></li>
+        <li><b>2017</b><span><strong>Nike</strong>, technical lead, Run Club &amp; Training Club</span></li>
+        <li><b>2014</b><span><strong>SixFoot</strong>, lead developer, three shipped games</span></li>
+        <li><b>2010</b><span><strong>HostGator</strong>, security, then software and ML</span></li>
+        <li><b>2007</b><span><strong>Oil &amp; gas</strong>, rig IT, satellite links, real-time drilling data</span></li>
+        <li><b>2004</b><span><strong>U.S. Navy</strong>, ran a coalition network at sea</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk</h2>
+    <div class="links">
+      <a href="mailto:tyevans@gmail.com">tyevans@gmail.com</a>
+      <a href="https://github.com/tyevans">github.com/tyevans</a>
+      <a href="resume.pdf">Résumé (PDF)</a>
+    </div>
+  </section>
+
+  <footer>Tyler Evans · Beaverton, Oregon</footer>
+</div>
+
+</body>
+</html>
